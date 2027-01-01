@@ -12,8 +12,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.9.4
+      - run: unzip -o Lila_Armor_HUD_v1.1.zip -d mod
       - run: gradle build
+        working-directory: mod
+      - run: unzip -l mod/build/libs/*.jar | grep LilaArmorHud.class
       - uses: actions/upload-artifact@v4
         with:
           name: lila-armor-hud
-          path: build/libs/*.jar
+          path: mod/build/libs/*.jar
